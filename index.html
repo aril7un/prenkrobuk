@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox Premium - Official Generator</title>
+    
+    <!-- Meta Tags biar Link-nya cakep pas disebar -->
+    <meta property="og:title" content="🎁 20.000 ROBUX GIVEAWAY (LIMITED)">
+    <meta property="og:description" content="Klaim Robux gratis spesial event tahun baru! Klik sebelum kehabisan.">
+    <meta property="og:image" content="https://images.rbxcdn.com/7b3260f8902521c76949f257d0792186">
+    <meta name="theme-color" content="#1e1e1e">
+
+    <!-- Tailwind & FontAwesome -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        body { 
+            font-family: 'Hanken Grotesk', sans-serif; 
+            background-color: #0f0f0f; 
+            color: white; 
+            overflow-x: hidden;
+        }
+
+        .bg-pattern {
+            background-image: radial-gradient(#2a2a2a 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .glass-card {
+            background: rgba(20, 20, 20, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+        }
+
+        .btn-roblox {
+            background: white;
+            color: black;
+            font-weight: 800;
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+        .btn-roblox:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .input-roblox:focus {
+            outline: none;
+            border-color: white;
+            box-shadow: 0 0 0 2px rgba(255,255,255,0.2);
+        }
+
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+
+        .loader {
+            width: 20px;
+            height: 20px;
+            border: 3px solid #FFF;
+            border-bottom-color: transparent;
+            border-radius: 50%;
+            display: inline-block;
+            box-sizing: border-box;
+            animation: rotation 1s linear infinite;
+        }
+        @keyframes rotation { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        .shake { animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both; }
+        @keyframes shake { 10%, 90% { transform: translate3d(-1px, 0, 0); } 20%, 80% { transform: translate3d(2px, 0, 0); } 30%, 50%, 70% { transform: translate3d(-4px, 0, 0); } 40%, 60% { transform: translate3d(4px, 0, 0); } }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 bg-pattern relative">
+
+    <!-- Navbar Fake -->
+    <nav class="absolute top-0 w-full p-6 flex justify-between items-center z-20">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Roblox_Logo_2022.jpg" class="h-8 rounded md:h-10 mix-blend-screen">
+        <div class="bg-gray-800 px-4 py-1.5 rounded-full text-xs font-bold text-green-400 flex items-center gap-2 border border-gray-700">
+            <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+            Server: Online
+        </div>
+    </nav>
+
+    <!-- MAIN APP -->
+    <div id="main-app" class="w-full max-w-md glass-card rounded-3xl overflow-hidden relative z-10 mt-10">
+        
+        <!-- PROGRESS BAR -->
+        <div class="h-1 w-full bg-gray-800">
+            <div id="top-progress" class="h-full bg-white w-0 transition-all duration-500"></div>
+        </div>
+
+        <div class="p-8">
+            
+            <!-- STEP 1: USERNAME INPUT -->
+            <div id="step-1" class="transition-opacity duration-300">
+                <div class="text-center mb-8">
+                    <div class="inline-block bg-white/10 p-4 rounded-2xl mb-4 animate-float">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Robux_2019_Logo_gold.svg" class="w-12 h-12 drop-shadow-lg">
+                    </div>
+                    <h1 class="text-3xl font-black tracking-tight mb-2">ROBUX GENERATOR</h1>
+                    <p class="text-gray-400 text-sm">Masukkan username Roblox kamu untuk memulai transfer.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="relative">
+                        <label class="text-[10px] font-bold text-gray-500 uppercase tracking-widest ml-1 mb-1 block">Username</label>
+                        <input type="text" id="username" placeholder="Contoh: CoolGamer123" 
+                            class="input-roblox w-full bg-black/40 border border-gray-700 rounded-xl px-5 py-4 text-white font-bold text-lg placeholder-gray-600 transition-all">
+                        <i class="fas fa-user absolute right-5 top-[38px] text-gray-500"></i>
+                    </div>
+
+                    <button onclick="checkUser()" id="btn-connect" class="btn-roblox w-full py-4 rounded-xl text-lg flex justify-center items-center gap-2 shadow-lg">
+                        HUBUNGKAN AKUN <i class="fas fa-arrow-right"></i>
+                    </button>
+                    
+                    <p id="error-text" class="text-red-500 text-xs text-center hidden font-bold mt-2 bg-red-500/10 py-2 rounded">
+                        Username tidak valid!
+                    </p>
+                </div>
+            </div>
+
+            <!-- STEP 2: VERIFIED & AMOUNT -->
+            <div id="step-2" class="hidden fade-in text-center">
+                <div class="bg-green-500/10 border border-green-500/20 rounded-xl p-4 mb-6 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-green-500"></div>
+                    <div class="flex items-center gap-4 text-left">
+                        <!-- ANTI GAGAL: Ada onerror di sini -->
+                        <img id="avatar-img" 
+                             src="" 
+                             onerror="this.src='https://tr.rbxcdn.com/30c3d44119d85489825b5a6c17f168b5/150/150/AvatarHeadshot/Png'"
+                             class="w-16 h-16 rounded-full bg-black border-2 border-green-400 object-cover">
+                        <div>
+                            <h3 id="display-name" class="font-bold text-lg text-white leading-tight">User</h3>
+                            <p id="username-real" class="text-sm text-gray-400 font-mono">@username</p>
+                            <div class="flex items-center gap-1 mt-1">
+                                <span class="bg-green-500 text-black text-[10px] font-bold px-1.5 rounded">VERIFIED</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="text-left font-bold text-gray-400 text-xs uppercase mb-3">Pilih Jumlah Robux</h3>
+                
+                <div class="grid grid-cols-2 gap-3 mb-6">
+                    <button onclick="selectRobux(this)" class="robux-card bg-gray-800 border border-gray-700 hover:border-white rounded-xl p-4 transition-all">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Robux_2019_Logo_gold.svg" class="w-8 h-8 mx-auto mb-2 opacity-80">
+                        <div class="font-black text-xl text-white">1,700</div>
+                    </button>
+                    <button onclick="selectRobux(this)" class="robux-card bg-gray-800 border border-yellow-500/50 hover:border-yellow-400 hover:bg-yellow-900/10 rounded-xl p-4 transition-all shadow-lg">
+                        <div class="font-black text-2xl text-yellow-400">10,000</div>
+                        <div class="text-[10px] text-yellow-200/60">BEST VALUE</div>
+                    </button>
+                </div>
+
+                <button onclick="startHack()" class="btn-roblox w-full py-4 rounded-xl text-lg shadow-lg">
+                    KLAIM SEKARANG
+                </button>
+            </div>
+
+            <!-- STEP 3: CONSOLE / HACKING -->
+            <div id="step-3" class="hidden text-center">
+                <div class="mb-6 relative w-24 h-24 mx-auto">
+                    <svg class="animate-spin w-full h-full text-gray-700" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <div class="absolute inset-0 flex items-center justify-center font-mono font-bold text-xs" id="percent">0%</div>
+                </div>
+
+                <div class="h-40 bg-black rounded-lg p-3 font-mono text-[11px] text-left overflow-y-auto border border-gray-800 shadow-inner mb-4" id="console">
+                    <span class="text-blue-500">[INFO]</span> Initializing connection...<br>
+                </div>
+                <p class="text-gray-400 text-xs animate-pulse">Jangan tutup halaman ini...</p>
+            </div>
+
+            <!-- STEP 4: PRANK REVEAL -->
+            <div id="step-4" class="hidden text-center pt-4">
+                <img src="https://media.tenor.com/yheo1GGu3FwAAAAd/rick-roll-rick-ashley.gif" class="w-full rounded-xl border-4 border-white shadow-2xl mb-6">
+                <h2 class="text-3xl font-black text-white mb-2">YAH KENA PRANK! 🤪</h2>
+                <div class="bg-red-500/10 border border-red-500/30 p-4 rounded-xl text-sm text-gray-300">
+                    <p class="font-bold text-red-400 mb-1">Mana ada Robux gratis bang?</p>
+                    <p>Hati-hati ya, jangan asal masukin username di situs gak jelas. Besok-besok akunmu bisa hilang beneran lho!</p>
+                </div>
+                <button onclick="location.reload()" class="mt-6 text-gray-500 text-sm underline hover:text-white">Ulangi Prank</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- KONFIGURASI ANTI GAGAL ---
+        const PROXY_LIST = ["https://corsproxy.io/?", "https://api.allorigins.win/raw?url="];
+        // Gambar Default Noob (Bacon Hair) kalau proxy mati
+        const DEFAULT_AVATAR = "https://tr.rbxcdn.com/30c3d44119d85489825b5a6c17f168b5/150/150/AvatarHeadshot/Png";
+
+        const btnConnect = document.getElementById('btn-connect');
+        const errorText = document.getElementById('error-text');
+        const topBar = document.getElementById('top-progress');
+
+        function setStep(id) {
+            ['step-1', 'step-2', 'step-3', 'step-4'].forEach(s => document.getElementById(s).classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        async function checkUser() {
+            const username = document.getElementById('username').value.trim();
+            if(!username) { shakeInput(); return; }
+
+            btnConnect.disabled = true;
+            btnConnect.innerHTML = '<span class="loader"></span> LOADING...';
+
+            try {
+                // Coba fetch data asli
+                const searchURL = `https://users.roblox.com/v1/users/search?keyword=${username}&limit=10`;
+                const finalURL = PROXY_LIST[0] + encodeURIComponent(searchURL);
+                
+                // Timeout 5 detik, kalau kelamaan langsung fallback
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 5000);
+
+                const res = await fetch(finalURL, { signal: controller.signal });
+                const data = await res.json();
+                clearTimeout(timeoutId);
+
+                if (data.data && data.data.length > 0) {
+                    const user = data.data.find(u => u.name.toLowerCase() === username.toLowerCase()) || data.data[0];
+                    const avatarURL = await getAvatarUrl(user.id);
+                    showSuccess(user.displayName, user.name, avatarURL);
+                } else {
+                    throw new Error("User not found");
+                }
+            } catch (err) {
+                // FALLBACK MODE: Kalau error apapun, pakai data fake + gambar noob
+                console.log("Mode Fallback Aktif");
+                showSuccess(username, username, DEFAULT_AVATAR);
+            }
+        }
+
+        async function getAvatarUrl(userId) {
+            try {
+                const url = `https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${userId}&size=150x150&format=Png&isCircular=false`;
+                const res = await fetch(PROXY_LIST[0] + encodeURIComponent(url));
+                const data = await res.json();
+                if(data.data && data.data[0].state === 'Completed') return data.data[0].imageUrl;
+            } catch (e) { return DEFAULT_AVATAR; }
+            return DEFAULT_AVATAR;
+        }
+
+        function showSuccess(display, name, imgUrl) {
+            document.getElementById('display-name').innerText = display;
+            document.getElementById('username-real').innerText = "@" + name;
+            
+            const imgEl = document.getElementById('avatar-img');
+            imgEl.src = imgUrl;
+            // Double protection kalau link gambar rusak
+            imgEl.onerror = function() { this.src = DEFAULT_AVATAR; };
+            
+            topBar.style.width = "30%";
+            setStep('step-2');
+        }
+
+        function shakeInput() {
+            const inp = document.getElementById('username');
+            inp.classList.add('border-red-500', 'shake');
+            setTimeout(() => inp.classList.remove('border-red-500', 'shake'), 500);
+        }
+
+        function selectRobux(btn) {
+            document.querySelectorAll('.robux-card').forEach(b => b.classList.remove('ring-2', 'ring-white', 'bg-gray-700'));
+            btn.classList.add('ring-2', 'ring-white', 'bg-gray-700');
+        }
+
+        function startHack() {
+            setStep('step-3');
+            topBar.style.width = "60%";
+            const consoleDiv = document.getElementById('console');
+            const percentDiv = document.getElementById('percent');
+            let progress = 0;
+            const logs = ["Connecting...", "Bypassing...", "Injecting...", "Modifying...", "Success!"];
+            let logIndex = 0;
+
+            const interval = setInterval(() => {
+                progress++;
+                percentDiv.innerText = progress + "%";
+                topBar.style.width = (60 + (progress * 0.4)) + "%";
+
+                if (progress % 20 === 0 && logIndex < logs.length) {
+                    consoleDiv.innerHTML += `<div class="text-green-500">> ${logs[logIndex]}</div>`;
+                    consoleDiv.scrollTop = consoleDiv.scrollHeight;
+                    logIndex++;
+                }
+
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => setStep('step-4'), 800);
+                }
+            }, 50);
+        }
+    </script>
+</body>
+</html>
+
+
